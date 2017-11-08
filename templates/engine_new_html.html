@@ -1,0 +1,10 @@
+{% load engine_filters %}
+{% if not file_exist %}
+from django.utils.translation import ugettext as _
+from collections import OrderedDict
+global_enums = {}
+##########INIT LISTS##########
+{% endif %}
+global_enums['{{ enum_name }}'] = OrderedDict([{% for item in entries %}
+    ('{{ item.key }}', {{ item.label|translate }}),{% endfor %}
+])

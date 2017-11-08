@@ -1,0 +1,13 @@
+.idea/
+.vscode/
+static/
+__pycache__/
+*.pyc
+*.pyo
+settings/serversettings.py
+media
+modules/*/migrations/*
+web.config
+wfastcgi.py
+ext/companies/*/language
+product/

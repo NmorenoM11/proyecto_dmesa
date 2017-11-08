@@ -1,0 +1,12 @@
+[submodule "product/utiles"]
+	path = product/utiles
+	url = http://192.168.5.200:2443/productos/utiles_base.git
+[submodule "product/crm"]
+	path = product/crm
+	url = http://192.168.5.200:2443/productos/crm_dmesa.git
+[submodule "product/items"]
+	path = product/items
+	url = http://192.168.5.200:2443/productos/items_dmesa.git
+[submodule "product/siesa"]
+	path = product/siesa
+	url = http://192.168.5.200:2443/productos/siesa_utiles.git

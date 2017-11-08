@@ -1,0 +1,24 @@
+{% load targetlist_filters %}
+{% load i18n %}
+
+
+<div class="row">
+    <div class="col-sm-12 col-md-12 col-xs-12 text-right">
+        <a href="{% url 'export' 'targetlist' %}?record={{ base_obj.id }}"><i class="fa fa-file-excel-o"></i></a>
+    </div>
+</div>
+<div class="table-responsive" ng-init="data={{ base_obj.data|decompress_string}};
+        display_colums={{ base_obj.headers|default_if_none:"" }}">
+    <table class="table table-striped table-condensed table-bordered">
+        <thead>
+            <tr>
+                <th ng-repeat="th in display_colums">{$ th.label $}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="row in data">
+                <td class="col-md-2" ng-repeat="th in display_colums" $}>{$ row[th.name] $}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

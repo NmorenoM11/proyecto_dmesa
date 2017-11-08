@@ -1,0 +1,239 @@
+"""
+Django settings for labpy3 project.
+
+For more information on this file, see
+https://docs.djangoproject.com/en/1.7/topics/settings/
+
+For the full list of settings and their values, see
+https://docs.djangoproject.com/en/1.7/ref/settings/
+"""
+
+# Plugin require pip install django-cors-headers
+# Plugin require pip install djangorestframework-expiring-authtoken
+# Build paths inside the project like this: os.path.join(BASE_DIR, ...)
+import os
+import sys
+
+import datetime
+from distutils.sysconfig import get_python_lib
+from settings.serversettings import DBCONFIG, WSCONFIG, COMPANY_LIST
+
+# from settings.extra_settings import DBCONFIG
+
+BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+
+INSTALLED_PRODUCTS = ['utiles', 'crm', 'items_opal', 'siesa', 'sales']
+
+# Hack DJango to find apps in diferent locations
+PROJECT_ROOT = os.path.dirname(__file__)
+LOCALE_PATHS = (
+    PROJECT_ROOT + '/ext/locale',)
+for product in INSTALLED_PRODUCTS:
+    sys.path.insert(0, os.path.join(PROJECT_ROOT, "product/" + product + "/modules"))  ##Path registry
+sys.path.insert(0, os.path.join(PROJECT_ROOT, "product"))  ##Path registry
+sys.path.insert(1, os.path.join(PROJECT_ROOT, "ext"))  # Path Registry
+sys.path.insert(2, get_python_lib() + '/core/core_modules')  # Path Registry
+# sys.path.insert(3, get_python_lib() + '/core') # Path Registry
+
+
+# Quick-start development settings - unsuitable for production
+# See https://docs.djangoproject.com/en/1.7/howto/deployment/checklist/
+
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = 'y26gh4qk22r9in^&(3$!fbpkz19m122wex%3hul!(d#-$vgbre'
+
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = True
+
+# ALLOWED_HOSTS = []
+ALLOWED_HOSTS = '*'
+
+# ALLOW ALL CORS
+CORS_ORIGIN_ALLOW_ALL = False
+
+# TOKEN EXPIRING TIME
+EXPIRING_TOKEN_LIFESPAN = datetime.timedelta(days=3)
+
+# Application definition
+AUTH_USER_MODEL = 'userprofiles.UserProfile'
+
+INSTALLED_APPS = (
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    # Add my ext producto apps
+    'core.core_modules.userprofiles',
+    'core.core_modules.audit',
+    'core.core_modules.teams',
+    'core.core_modules.acl',
+
+    # 'producto.scheduler',
+    'core.base',
+    'core.core_modules.engine',
+    'oauth2_provider',
+    'rest_framework',
+    'core.webservices',
+
+    'core.core_modules.attachments',
+    'core.core_modules.oreports',
+    'core.core_modules.template_manager',
+    'corsheaders',
+    # 'rest_framework.authtoken',
+    # 'rest_framework_expiring_authtoken',
+    'django.contrib.humanize',
+    'core.core_modules.cron',
+    'product.utiles.modules.home',
+    'product.utiles.modules.opalmail',
+    'product.utiles.modules.scheduler',
+    'product.crm.modules.accounts',
+    'product.crm.modules.contacts',
+    'product.crm.modules.leads',
+    'core.core_modules.config_manager',
+    'product.items_opal.modules.items_opal',
+    'product.items_opal.modules.listasprecios',
+    'product.sales.modules.quotes',
+    'product.sales.modules.saleprofiles',
+
+)
+
+# New DJANGO
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+                'core.lib.context_processor.global_vars'
+            ],
+        },
+    },
+]
+
+for product in INSTALLED_PRODUCTS:
+    TEMPLATES[0]['DIRS'].append(
+        os.path.join(BASE_DIR, 'product/' + product + '/templates')
+    )
+
+TEMPLATES[0]['DIRS'] = TEMPLATES[0]['DIRS'] + [
+    os.path.join(BASE_DIR, 'templates'),
+    os.path.join(BASE_DIR, 'ext/templates'),
+    get_python_lib() + '/core/templates',
+    get_python_lib() + '/core/core_modules/engine/code_templates'
+]
+
+OAUTH2_PROVIDER_APPLICATION_MODEL = 'oauth2_provider.Application'
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'oauth2_provider.ext.rest_framework.OAuth2Authentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    )
+}
+OAUTH2_PROVIDER = {
+    'SCOPES': {'read': 'Read scope', 'write': 'Write scope'}
+}
+
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'core.core_modules.userprofiles.middleware.CurrentuserMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+
+ROOT_URLCONF = 'settings.urls'
+
+WSGI_APPLICATION = 'settings.wsgi.application'
+
+DATABASES = DBCONFIG
+
+# Password validation
+# https://docs.djangoproject.com/en/1.10/ref/settings/#auth-password-validators
+
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+    },
+]
+
+# ****************************************************************************+
+
+LANGUAGE_CODE = 'es-es'
+
+TIME_ZONE = 'America/Bogota'
+
+USE_I18N = True
+
+USE_L10N = True
+
+USE_TZ = True
+
+# Static files (CSS, JavaScript, Images)
+# https://docs.djangoproject.com/en/1.7/howto/static-files/
+
+STATIC_URL = '/static/'
+URL_PREFIX = ''
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = URL_PREFIX + '/home/'
+LOGIN_TEMPLATE = 'base/login.html'
+DEFAULT_SCHEDULER_EVENT = 'meeting'
+# denied for paranoid mode
+# SECURITY_POLICY = 'denied'
+SECURITY_POLICY = 'access'
+
+SITE_ROOT = os.path.dirname(os.path.realpath(__file__))
+STATIC_ROOT = os.path.join(SITE_ROOT, '../static')
+
+STATICFILES_DIRS = [
+    os.path.join(SITE_ROOT, '../ext/static_files/'),
+    get_python_lib() + '/core/static_files',
+]
+
+for product in INSTALLED_PRODUCTS:
+    STATICFILES_DIRS.append(os.path.join(SITE_ROOT, '../product/' + product + '/static_files/'))
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+UPLOADS_URL = MEDIA_URL + 'uploads/'
+UPLOADS_ROOT = os.path.join(MEDIA_ROOT, 'uploads')
+
+DEFAULT_ANGULAR_CONTROLLERS = {
+    'editview': 'base_edit_controller',
+    'createview': 'base_edit_controller',
+    # 'inline_create': 'inline_create', implicit in detail
+    'detailview': 'base_detail_controller',
+    'listview': 'base_listview_controller',
+}
+# APPEND_SLASH=False
+
+
+DELETE_ATTACHMENT = True
+REST_FRAMEWORK = {
+    'DEFAULT_RENDERER_CLASSES': (
+        'rest_framework.renderers.JSONRenderer',
+        'rest_framework.renderers.BrowsableAPIRenderer',
+    )
+}

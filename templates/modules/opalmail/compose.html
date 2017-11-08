@@ -1,0 +1,45 @@
+{% load i18n %}
+
+<div class="inbox-body padding-md" ng-controller="compose_controller"
+     ng-init="servers={{ servers }}; {% if  subpanel_compose %} subpanel_def=ang_sp_def; {% endif %}
+     {% if parent %} formData.parent='{{ parent }}'; {% endif %}
+     {% if parent_id %} formData.parent_id='{{ parent_id }}'; {% endif %}">
+    <div class="row m-bottom-md">
+        <div class="col-sm-6 m-bottom-sm">
+            <h2 class="no-margin">{%  trans 'Redactar' %}</h2>
+        </div>
+        <div class="col-sm-6 text-right text-left-sm">
+            <a href="#" class="btn btn-success" ng-disabled="sent_status" ng-click="sendMail(subpanel_def)">{% trans 'Enviar' %}</a>
+            {% if not subpanel_compose %}<a href="#" class="btn btn-danger">{% trans 'Borrar' %}</a>{% endif %}
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-1" for="id_to">{% trans  'Para' %}</label>
+                <input type="text" ng-model="formData.to" class="col-sm-11" id="id_to" placeholder="{% trans  'Para' %}">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-1" for="id_subject">{% trans  'Asunto' %}</label>
+                <input type="text" ng-model="formData.subject" class="col-sm-11" id="id_subject" placeholder="{% trans  'Asunto' %}">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-1" for="exampleInputEmail1">{% trans  'Cuenta' %}</label>
+                <select ng-init="formData.mail_conf = servers[{{default_server}}];" ng-model="formData.mail_conf" class="col-sm-11" id="id_mail_conf" ng-options="item.name for item in servers">
+
+                </select>
+
+            </div>
+        </div>
+    </div>
+    <summernote ng-model="formData.body" height="600"></summernote>
+</div>
+{% if  subpanel_compose %}<button ng-click="cancelForm(ang_sp_def)">{% trans "Cancelar" %}</button>{% endif %}

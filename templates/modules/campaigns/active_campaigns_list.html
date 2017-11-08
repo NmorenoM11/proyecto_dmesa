@@ -1,0 +1,35 @@
+{% load campaign_filters %}
+{% load base_filters %}
+{% load i18n %}
+
+
+
+
+
+
+<div class="form-group {{ field_desc.col_dv }}" ng-class="{'has-error': editForm.{{ field_desc.name }}.$invalid }">
+    <label for="id_{{ field_desc.name }}">
+        {% if field_desc.label %}
+            {%  trans field.label %}
+        {% endif %}
+    </label>
+    <p>
+        {% with "Active"|campaign_list as lista  %}
+            <select name="{{ field_desc.name }}" id="id_{{ field_desc.name }}">
+
+                <option value=""></option>
+                {% with  form|object_property:field_desc.name as html_field %}
+                    {% for campaign in lista %}
+                        {% if campaign.id == html_field.value %}
+                            <option value="{{ campaign.id }}" selected>{{ campaign.name }}</option>
+                        {% else %}
+                            <option value="{{ campaign.id }}">{{ campaign.name }}</option>
+                        {% endif %}
+
+                    {% endfor %}
+                {% endwith %}
+            </select>
+        {% endwith %}
+    </p>
+    <small style="color: indianred" ng-show="editForm.{{ field_desc.name }}.$error.required">{% trans 'Campo requerido' %}</small>
+</div>
