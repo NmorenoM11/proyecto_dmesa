@@ -95,7 +95,7 @@ INSTALLED_APPS = (
     'product.items_opal.modules.listasprecios',
     'product.sales.modules.quotes',
     'product.sales.modules.saleprofiles',
-
+    'product.crm.modules.opportunities'
 )
 
 # New DJANGO
