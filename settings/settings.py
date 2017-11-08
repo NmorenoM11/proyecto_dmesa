@@ -237,3 +237,8 @@ REST_FRAMEWORK = {
         'rest_framework.renderers.BrowsableAPIRenderer',
     )
 }
+
+MIGRATION_MODULES = {}
+for app in INSTALLED_APPS:
+    app_name = app.split('.')[-1:][0]
+    MIGRATION_MODULES[app_name] = 'ext.migrations.' + app_name
