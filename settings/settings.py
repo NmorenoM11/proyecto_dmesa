@@ -16,7 +16,7 @@ import sys
 
 import datetime
 from distutils.sysconfig import get_python_lib
-from settings.serversettings import DBCONFIG, WSCONFIG, COMPANY_LIST
+from settings.serversettings import DBCONFIG, WSCONFIG, COMPANY_LIST, MAPS_KEY
 
 # from settings.extra_settings import DBCONFIG
 
@@ -90,12 +90,16 @@ INSTALLED_APPS = (
     'product.crm.modules.accounts',
     'product.crm.modules.contacts',
     'product.crm.modules.leads',
+    'product.crm.modules.cases',
     'core.core_modules.config_manager',
     'product.items_opal.modules.items_opal',
     'product.items_opal.modules.listasprecios',
     'product.sales.modules.quotes',
     'product.sales.modules.saleprofiles',
-    'product.crm.modules.opportunities'
+    'product.crm.modules.opportunities',
+    'core.core_modules.segments',
+    'product.crm.modules.campaigns',
+    'product.utiles.modules.notifications'
 )
 
 # New DJANGO
@@ -137,8 +141,13 @@ REST_FRAMEWORK = {
     ),
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
+    ),
+    'DEFAULT_RENDERER_CLASSES': (
+        'rest_framework.renderers.JSONRenderer',
+        'rest_framework.renderers.BrowsableAPIRenderer',
     )
 }
+
 OAUTH2_PROVIDER = {
     'SCOPES': {'read': 'Read scope', 'write': 'Write scope'}
 }
@@ -231,12 +240,6 @@ DEFAULT_ANGULAR_CONTROLLERS = {
 
 
 DELETE_ATTACHMENT = True
-REST_FRAMEWORK = {
-    'DEFAULT_RENDERER_CLASSES': (
-        'rest_framework.renderers.JSONRenderer',
-        'rest_framework.renderers.BrowsableAPIRenderer',
-    )
-}
 
 MIGRATION_MODULES = {}
 for app in INSTALLED_APPS:
