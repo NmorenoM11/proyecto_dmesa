@@ -22,7 +22,7 @@ from settings.serversettings import DBCONFIG, WSCONFIG, COMPANY_LIST, MAPS_KEY
 
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
-INSTALLED_PRODUCTS = ['utiles', 'crm', 'items_opal', 'siesa', 'sales']
+INSTALLED_PRODUCTS = ['utiles', 'crm', 'items_opal', 'siesa', 'sales', 'mobile']
 
 # Hack DJango to find apps in diferent locations
 PROJECT_ROOT = os.path.dirname(__file__)
@@ -49,7 +49,7 @@ DEBUG = True
 ALLOWED_HOSTS = '*'
 
 # ALLOW ALL CORS
-CORS_ORIGIN_ALLOW_ALL = False
+CORS_ORIGIN_ALLOW_ALL = True
 
 # TOKEN EXPIRING TIME
 EXPIRING_TOKEN_LIFESPAN = datetime.timedelta(days=3)
@@ -99,7 +99,9 @@ INSTALLED_APPS = (
     'product.crm.modules.opportunities',
     'core.core_modules.segments',
     'product.crm.modules.campaigns',
-    'product.utiles.modules.notifications'
+    'product.utiles.modules.notifications',
+    'product.mobile.modules.movilidad',
+    'product.mobile.modules.tracking'
 )
 
 # New DJANGO
@@ -152,6 +154,11 @@ OAUTH2_PROVIDER = {
     'SCOPES': {'read': 'Read scope', 'write': 'Write scope'}
 }
 
+AUTHENTICATION_BACKENDS = (
+    'django.contrib.auth.backends.ModelBackend',
+    'oauth2_provider.backends.OAuth2Backend'
+)
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -161,6 +168,8 @@ MIDDLEWARE = [
     'core.core_modules.userprofiles.middleware.CurrentuserMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'oauth2_provider.middleware.OAuth2TokenMiddleware',
+    'corsheaders.middleware.CorsMiddleware'
 ]
 
 ROOT_URLCONF = 'settings.urls'
