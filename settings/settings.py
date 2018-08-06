@@ -226,12 +226,13 @@ STATIC_ROOT = os.path.join(SITE_ROOT, '../static')
 
 STATICFILES_DIRS = [
     os.path.join(SITE_ROOT, '../ext/static_files/'),
-    get_python_lib() + '/core/static_files',
 ]
 
 for product in INSTALLED_PRODUCTS:
-    STATICFILES_DIRS.append(os.path.join(SITE_ROOT, '../product/' + product + '/static_files/'))
-
+    STATICFILES_DIRS.append(os.path.join(
+        SITE_ROOT, '../product/' + product + '/static_files/'))
+        
+STATICFILES_DIRS += [get_python_lib() + '/core/static_files']
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
