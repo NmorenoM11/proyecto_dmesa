@@ -16,7 +16,7 @@ import sys
 
 import datetime
 from distutils.sysconfig import get_python_lib
-from settings.serversettings import DBCONFIG, WSCONFIG, COMPANY_LIST, MAPS_KEY, MAX_USERS, INTERNAL_PORT, SITE_URL, SUPERVISOR_NAME
+from settings.serversettings import DBCONFIG, WSCONFIG, COMPANY_LIST, MAPS_KEY, INTERNAL_PORT, SITE_URL, SUPERVISOR_NAME
 
 # from settings.extra_settings import DBCONFIG
 
