@@ -17,3 +17,6 @@
 [submodule "product/mobile"]
 	path = product/mobile
 	url = http://dev.opalo.com.co:2443/jdcastano/siesa_mobile_backend_core2.git
+[submodule "product/import_objects"]
+	path = product/import_objects
+	url = http://dev.opalo.com.co:2443/productos/import_objects.git
