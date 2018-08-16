@@ -1,6 +1,7 @@
 [submodule "product/sales"]
 	path = product/sales
 	url = http://dev.opalo.com.co:2443/dmesa/dmesa_sales.git
+	branch = dmesasales
 [submodule "product/utiles"]
 	path = product/utiles
 	url = http://dev.opalo.com.co:2443/productos/utiles_base.git
