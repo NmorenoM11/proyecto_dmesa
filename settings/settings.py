@@ -22,7 +22,7 @@ from settings.serversettings import DBCONFIG, WSCONFIG, COMPANY_LIST, MAPS_KEY, 
 
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
-INSTALLED_PRODUCTS = ['utiles', 'crm', 'items_opal', 'siesa', 'sales', 'mobile']
+INSTALLED_PRODUCTS = ['utiles', 'crm', 'items_opal', 'siesa', 'sales', 'import_objects','mobile']
 
 # Hack DJango to find apps in diferent locations
 PROJECT_ROOT = os.path.dirname(__file__)
@@ -96,12 +96,13 @@ INSTALLED_APPS = (
     'product.items_opal.modules.listasprecios',
     'product.sales.modules.quotes',
     'product.sales.modules.saleprofiles',
-    'product.crm.modules.opportunities',
+    'product.sales.modules.opportunities',
     'core.core_modules.segments',
     'product.crm.modules.campaigns',
     'product.utiles.modules.notifications',
     'product.mobile.modules.movilidad',
-    'product.mobile.modules.tracking'
+    'product.mobile.modules.tracking',
+    'product.import_objects.modules.import_objects',
 )
 
 # New DJANGO
