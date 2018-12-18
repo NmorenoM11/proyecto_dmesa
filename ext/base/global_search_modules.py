@@ -1,0 +1,1 @@
+global_search_modules = ["accounts", "leads", "opportunities", "contacts", "cases", "items_opal", "scheduler", "quotes"]
