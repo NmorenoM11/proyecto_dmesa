@@ -16,13 +16,12 @@ import sys
 
 import datetime
 from distutils.sysconfig import get_python_lib
-from settings.serversettings import DBCONFIG, WSCONFIG, COMPANY_LIST, MAPS_KEY, INTERNAL_PORT, SITE_URL, SUPERVISOR_NAME
-
+from settings.serversettings import DBCONFIG, WSCONFIG, COMPANY_LIST, MAPS_KEY, INTERNAL_PORT, SITE_URL, SUPERVISOR_NAME, GENERIC_RELATION_SCHEDULER, MAILCHIMP_CONF
 # from settings.extra_settings import DBCONFIG
 
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
-INSTALLED_PRODUCTS = ['utiles', 'sales', 'crm', 'items_opal', 'siesa', 'import_objects','mobile']
+INSTALLED_PRODUCTS = ['utiles', 'sales', 'crm', 'items_opal', 'siesa', 'import_objects','mobile_app', 'workflow']
 
 # Hack DJango to find apps in diferent locations
 PROJECT_ROOT = os.path.dirname(__file__)
@@ -100,9 +99,17 @@ INSTALLED_APPS = (
     'core.core_modules.segments',
     'product.crm.modules.campaigns',
     'product.utiles.modules.notifications',
-    'product.mobile.modules.movilidad',
-    'product.mobile.modules.tracking',
+    'product.mobile_app.modules.admin_mobile',
+    'product.mobile_app.modules.sync_mobile',
+    'product.mobile_app.modules.tracker_mobile',
     'product.import_objects.modules.import_objects',
+    'core.core_modules.query_manager',
+    'product.workflow.modules.wf_mail_templates',
+    'product.workflow.modules.wf_notification_templates',
+    'product.workflow.modules.workflow',
+    'product.workflow.modules.workflow_log',
+    'core.core_modules.analytics',
+    'product.siesa.modules.dbviews',
 )
 
 # New DJANGO
