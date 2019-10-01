@@ -17,6 +17,7 @@ import sys
 import datetime
 from distutils.sysconfig import get_python_lib
 from settings.serversettings import DBCONFIG, WSCONFIG, COMPANY_LIST, MAPS_KEY, INTERNAL_PORT, SITE_URL, SUPERVISOR_NAME, GENERIC_RELATION_SCHEDULER, MAILCHIMP_CONF
+
 # from settings.extra_settings import DBCONFIG
 
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
@@ -110,13 +111,17 @@ INSTALLED_APPS = (
     'product.workflow.modules.workflow_log',
     'core.core_modules.analytics',
     'product.siesa.modules.dbviews',
+    'django_mobile',
 )
 
 # New DJANGO
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [
+            os.path.join(BASE_DIR, 'templates'),
+            os.path.join(BASE_DIR, 'ext/templates')
+        ],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -124,7 +129,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'core.lib.context_processor.global_vars'
+                'core.lib.context_processor.global_vars',
+                'django_mobile.context_processors.flavour',
             ],
         },
     },
@@ -136,10 +142,9 @@ for product in INSTALLED_PRODUCTS:
     )
 
 TEMPLATES[0]['DIRS'] = TEMPLATES[0]['DIRS'] + [
-    os.path.join(BASE_DIR, 'templates'),
-    os.path.join(BASE_DIR, 'ext/templates'),
     get_python_lib() + '/core/templates',
-    get_python_lib() + '/core/core_modules/engine/code_templates'
+    os.path.join(BASE_DIR, 'core/core_modules/engine/code_templates')
+
 ]
 
 OAUTH2_PROVIDER_APPLICATION_MODEL = 'oauth2_provider.Application'
@@ -177,7 +182,9 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'oauth2_provider.middleware.OAuth2TokenMiddleware',
-    'corsheaders.middleware.CorsMiddleware'
+    'corsheaders.middleware.CorsMiddleware',
+    'django_mobile.middleware.MobileDetectionMiddleware',
+    'django_mobile.middleware.SetFlavourMiddleware',
 ]
 
 ROOT_URLCONF = 'settings.urls'
@@ -241,6 +248,7 @@ for product in INSTALLED_PRODUCTS:
         SITE_ROOT, '../product/' + product + '/static_files/'))
         
 STATICFILES_DIRS += [get_python_lib() + '/core/static_files']
+
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
@@ -256,6 +264,7 @@ DEFAULT_ANGULAR_CONTROLLERS = {
 }
 # APPEND_SLASH=False
 
+TEMPLATE_LOADERS = ['django_mobile.loader.Loader']
 
 DELETE_ATTACHMENT = True
 
