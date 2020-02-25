@@ -112,6 +112,7 @@ INSTALLED_APPS = (
     'core.core_modules.analytics',
     'product.siesa.modules.dbviews',
     'django_mobile',
+    'core.core_modules.webpush'
 )
 
 # New DJANGO
