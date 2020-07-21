@@ -1,22 +1,36 @@
-[submodule "product/sales"]
-	path = product/sales
-	url = http://dev.opalo.com.co:2443/dmesa/dmesa_sales.git
-	branch = dmesasales
-[submodule "product/utiles"]
-	path = product/utiles
-	url = http://dev.opalo.com.co:2443/productos/utiles_base.git
-[submodule "product/items_opal"]
-	path = product/items_opal
-	url = http://dev.opalo.com.co:2443/dmesa/dmesa_items.git
 [submodule "product/crm"]
 	path = product/crm
-	url = http://dev.opalo.com.co:2443/productos/crm_dmesa.git
-[submodule "product/siesa"]
-	path = product/siesa
-	url = http://dev.opalo.com.co:2443/dmesa/dmesa_siesa.git
-[submodule "product/mobile"]
-	path = product/mobile
-	url = http://dev.opalo.com.co:2443/jdcastano/siesa_mobile_backend_core2.git
+	url = https://dev.opalo.com.co/productos/crm_dmesa.git
+	branch = release_2020_03_31
 [submodule "product/import_objects"]
 	path = product/import_objects
-	url = http://dev.opalo.com.co:2443/productos/import_objects.git
+	url = https://dev.opalo.com.co/productos/import_objects.git
+	branch = release_2020_03_31
+[submodule "product/items_opal"]
+	path = product/items_opal
+	url = https://dev.opalo.com.co/dmesa/dmesa_items.git
+	branch = release_2020_03_31
+[submodule "product/mobile_app"]
+	path = product/mobile_app
+	url = https://dev.opalo.com.co/dmesa/mobileDispatcher.git
+	branch = release_2020_03_31
+[submodule "product/sales"]
+	path = product/sales
+	url = https://dev.opalo.com.co/dmesa/dmesa_sales.git
+	branch = release_2020_03_31
+[submodule "product/siesa"]
+	path = product/siesa
+	url = https://dev.opalo.com.co/dmesa/dmesa_siesa.git
+	branch = release_2020_03_31
+[submodule "product/utiles"]
+	path = product/utiles
+	url = https://dev.opalo.com.co/productos/utiles_base.git
+	branch = release_2020_03_31
+[submodule "product/workflow"]
+	path = product/workflow
+	url = https://dev.opalo.com.co/productos/workflow.git
+	branch = release_2020_03_31
+[submodule "core"]
+	path = core
+	url = https://dev.opalo.com.co/core_coreapp/core2.git
+	branch = release_2020_03_31
