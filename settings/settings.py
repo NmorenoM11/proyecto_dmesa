@@ -32,7 +32,7 @@ for product in INSTALLED_PRODUCTS:
     sys.path.insert(0, os.path.join(PROJECT_ROOT, "product/" + product + "/modules"))  ##Path registry
 sys.path.insert(0, os.path.join(PROJECT_ROOT, "product"))  ##Path registry
 sys.path.insert(1, os.path.join(PROJECT_ROOT, "ext"))  # Path Registry
-sys.path.insert(2, get_python_lib() + '/core/core_modules')  # Path Registry
+sys.path.insert(2, os.path.join(PROJECT_ROOT, "core/core_modules")) # Path Registry
 # sys.path.insert(3, get_python_lib() + '/core') # Path Registry
 
 
@@ -109,10 +109,11 @@ INSTALLED_APPS = (
     'product.workflow.modules.wf_notification_templates',
     'product.workflow.modules.workflow',
     'product.workflow.modules.workflow_log',
+    'core.core_modules.permission_views',
     'core.core_modules.analytics',
     'product.siesa.modules.dbviews',
+    'core.core_modules.webpush',
     'django_mobile',
-    'core.core_modules.webpush'
 )
 
 # New DJANGO
@@ -143,7 +144,7 @@ for product in INSTALLED_PRODUCTS:
     )
 
 TEMPLATES[0]['DIRS'] = TEMPLATES[0]['DIRS'] + [
-    get_python_lib() + '/core/templates',
+    os.path.join(BASE_DIR, 'core/templates'),
     os.path.join(BASE_DIR, 'core/core_modules/engine/code_templates')
 
 ]
@@ -245,10 +246,10 @@ STATICFILES_DIRS = [
 ]
 
 for product in INSTALLED_PRODUCTS:
-    STATICFILES_DIRS.append(os.path.join(
-        SITE_ROOT, '../product/' + product + '/static_files/'))
+    STATICFILES_DIRS.append(os.path.join( SITE_ROOT, '../product/' + product + '/static_files/'))
         
-STATICFILES_DIRS += [get_python_lib() + '/core/static_files']
+
+STATICFILES_DIRS.append(os.path.join(SITE_ROOT, '../core', 'static_files'))
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
