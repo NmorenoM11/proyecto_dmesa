@@ -1,0 +1,56 @@
+from collections import OrderedDict
+
+HOST = 'db'
+PORT = 1433
+INTERNAL_PORT = '8000'
+SITE_URL = 'https://127.0.0.1:8000'
+
+WSCONFIG = {}
+
+DBCONFIG = {}
+
+COMPANY_LIST = OrderedDict([
+    ('1', 'Proyecto Base')
+])
+
+DBCONFIG['default'] = {
+   'ENGINE': 'sqlserver_pymssql',
+   'NAME': 'crm_base',
+   'USER': 'sa',
+   'PASSWORD': 'Sa123Admin',
+   'HOST': HOST,
+   'OPTIONS': {
+       'port': PORT,
+   },
+}
+
+DBCONFIG['erp'] = {
+   'ENGINE': 'sqlserver_pymssql',
+   'NAME': 'UnoEE_Panorama',
+   'USER': 'sa',
+   'PASSWORD': 'Sa123Admin',
+   'HOST': 'opalo.com.co',
+   'OPTIONS': {
+       'port': 2548,
+   },
+}
+
+MAPS_KEY = 'AIzaSyChBzYvvhFMn--AGpc4JV_sCgma5hW-XwI'
+
+FLAG_NEW_STORE_PROCEDURE_DEALS = True
+
+MAIL_CONF = {
+    'smtp_server': 'smtp.gmail.com',
+    'smtp_username': 'pruebas@opalo.com.co',
+    'smtp_port': 587,
+    'smtp_security': 'TLS',
+    'global_mailconf': True,
+    'pass': 'DeV.2020',
+    'as_sender': 'Luis Prieto'
+}
+
+MODULE_BUILDER = True
+MAX_USERS='ZV'
+GENERIC_RELATION_SCHEDULER = True
+
+MAILCHIMP_CONF = {}
