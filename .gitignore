@@ -10,5 +10,4 @@ modules/*/migrations/*
 web.config
 wfastcgi.py
 ext/companies/*/language
-product/
 ext/migrations/
