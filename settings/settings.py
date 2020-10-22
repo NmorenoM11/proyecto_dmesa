@@ -16,7 +16,7 @@ import sys
 
 import datetime
 from distutils.sysconfig import get_python_lib
-from settings.serversettings import DBCONFIG, WSCONFIG, COMPANY_LIST, MAPS_KEY, INTERNAL_PORT, SITE_URL, SUPERVISOR_NAME, GENERIC_RELATION_SCHEDULER, MAILCHIMP_CONF
+from settings.serversettings import DBCONFIG, WSCONFIG, COMPANY_LIST, MAPS_KEY, INTERNAL_PORT, SITE_URL, GENERIC_RELATION_SCHEDULER, MAILCHIMP_CONF, MODULE_BUILDER, MAX_USERS, FLAG_NEW_STORE_PROCEDURE_DEALS, MAIL_CONF
 
 # from settings.extra_settings import DBCONFIG
 
@@ -58,62 +58,80 @@ EXPIRING_TOKEN_LIFESPAN = datetime.timedelta(days=3)
 AUTH_USER_MODEL = 'userprofiles.UserProfile'
 
 INSTALLED_APPS = (
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    # Add my ext producto apps
-    'core.core_modules.userprofiles',
-    'core.core_modules.audit',
-    'core.core_modules.teams',
-    'core.core_modules.acl',
-
-    # 'producto.scheduler',
-    'core.base',
+    #Core
+    'core.base', 
+    'core.core_modules.acl', 
+    'core.core_modules.analytics', 
+    'core.core_modules.attachments', 
+    'core.core_modules.audit', 
+    'core.core_modules.autosave', 
+    'core.core_modules.config_manager', 
+    'core.core_modules.cron', 
     'core.core_modules.engine',
-    'oauth2_provider',
-    'rest_framework',
-    'core.webservices',
+    'core.core_modules.error_management', 
+    'core.core_modules.oreports', 
+    'core.core_modules.permission_views', 
+    'core.core_modules.query_manager', 
+    'core.core_modules.segments', 
+    'core.core_modules.teams', 
+    'core.core_modules.template_manager', 
+    'core.core_modules.userprofiles', 
+    'core.core_modules.webpush', 
+    'core.webservices', 
 
-    'core.core_modules.attachments',
-    'core.core_modules.oreports',
-    'core.core_modules.template_manager',
-    'corsheaders',
-    # 'rest_framework.authtoken',
-    # 'rest_framework_expiring_authtoken',
-    'django.contrib.humanize',
-    'core.core_modules.cron',
-    'product.utiles.modules.home',
-    'product.utiles.modules.opalmail',
-    'product.utiles.modules.scheduler',
-    'product.crm.modules.accounts',
-    'product.crm.modules.contacts',
-    'product.crm.modules.leads',
-    'product.crm.modules.cases',
-    'core.core_modules.config_manager',
-    'product.items_opal.modules.items_opal',
-    'product.items_opal.modules.listasprecios',
-    'product.sales.modules.quotes',
-    'product.sales.modules.saleprofiles',
-    'product.sales.modules.opportunities',
-    'core.core_modules.segments',
-    'product.crm.modules.campaigns',
-    'product.utiles.modules.notifications',
-    'product.mobile_app.modules.admin_mobile',
-    'product.mobile_app.modules.sync_mobile',
-    'product.mobile_app.modules.tracker_mobile',
-    'product.import_objects.modules.import_objects',
-    'core.core_modules.query_manager',
-    'product.workflow.modules.wf_mail_templates',
-    'product.workflow.modules.wf_notification_templates',
-    'product.workflow.modules.workflow',
-    'product.workflow.modules.workflow_log',
-    'core.core_modules.permission_views',
-    'core.core_modules.analytics',
-    'product.siesa.modules.dbviews',
-    'core.core_modules.webpush',
-    'django_mobile',
+    #Django basics
+    'corsheaders', 
+    'django.contrib.auth', 
+    'django.contrib.contenttypes', 
+    'django.contrib.humanize', 
+    'django.contrib.messages', 
+    'django.contrib.sessions', 
+    'django.contrib.staticfiles', 
+    'django_mobile', 
+    'oauth2_provider',
+
+    #CRM 
+    'product.crm.modules.accounts', 
+    'product.crm.modules.campaigns', 
+    'product.crm.modules.cases', 
+    'product.crm.modules.contacts', 
+    'product.crm.modules.leads', 
+
+    #IMPORT
+    'product.import_objects.modules.import_objects', 
+
+    #ITEMS
+    'product.items_opal.modules.items_opal', 
+    'product.items_opal.modules.listasprecios', 
+
+    #SFA
+    'product.mobile_app.modules.admin_mobile', 
+    'product.mobile_app.modules.sync_mobile', 
+    'product.mobile_app.modules.tracker_mobile', 
+
+    #SALES
+    'product.sales.modules.opportunities', 
+    'product.sales.modules.quotes', 
+    'product.sales.modules.saleprofiles', 
+
+    #SIESA
+    'product.siesa.modules.dbviews', 
+
+    #UTILES
+    'product.utiles.modules.home', 
+    #'product.utiles.modules.msword_templates', 
+    'product.utiles.modules.notifications', 
+    'product.utiles.modules.opalmail', 
+    'product.utiles.modules.scheduler', 
+    'product.utiles.modules.scheduler_integration', 
+
+    #WORKFLOW
+    'product.workflow.modules.wf_mail_templates', 
+    'product.workflow.modules.wf_notification_templates', 
+    'product.workflow.modules.workflow', 
+    'product.workflow.modules.workflow_log', 
+
+    'rest_framework',
 )
 
 # New DJANGO
@@ -269,6 +287,15 @@ DEFAULT_ANGULAR_CONTROLLERS = {
 TEMPLATE_LOADERS = ['django_mobile.loader.Loader']
 
 DELETE_ATTACHMENT = True
+
+try:
+    from ext.base.installed_apps import installed_apps
+    for ext_app in installed_apps:
+        ext_app_name = 'ext.modules.{}'.format(ext_app)
+        if not ext_app_name in INSTALLED_APPS:
+            INSTALLED_APPS = INSTALLED_APPS + (ext_app_name, )
+except:
+    pass
 
 MIGRATION_MODULES = {}
 for app in INSTALLED_APPS:
