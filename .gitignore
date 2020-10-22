@@ -5,7 +5,7 @@ __pycache__/
 *.pyc
 *.pyo
 settings/serversettings.py
-media
+media/
 modules/*/migrations/*
 web.config
 wfastcgi.py
