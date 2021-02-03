@@ -184,7 +184,8 @@ REST_FRAMEWORK = {
 }
 
 OAUTH2_PROVIDER = {
-    'SCOPES': {'read': 'Read scope', 'write': 'Write scope'}
+    'SCOPES': {'read': 'Read scope', 'write': 'Write scope'},
+    'ROTATE_REFRESH_TOKEN': False
 }
 
 AUTHENTICATION_BACKENDS = (
