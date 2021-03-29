@@ -185,6 +185,7 @@ REST_FRAMEWORK = {
 
 OAUTH2_PROVIDER = {
     'SCOPES': {'read': 'Read scope', 'write': 'Write scope'},
+    'ACCESS_TOKEN_EXPIRE_SECONDS': 86400 * 5, #5 días
     'ROTATE_REFRESH_TOKEN': False
 }
 
