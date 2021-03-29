@@ -9,5 +9,13 @@ media/
 modules/*/migrations/*
 web.config
 wfastcgi.py
-ext/companies/*/language
+ext/companies/*/language/*
+!ext/companies/*/language/enums.py
 ext/migrations/
+coreapp.log
+.DS_Store
+ext/errors/
+ext/templates/modules/template_manager/*
+cleantask.sh
+monitor.sh
+task.sh
