@@ -19,3 +19,5 @@ ext/templates/modules/template_manager/*
 cleantask.sh
 monitor.sh
 task.sh
+core/*
+product/*
