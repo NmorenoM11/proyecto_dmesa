@@ -49,7 +49,7 @@ MAIL_CONF = {
     'as_sender': 'Luis Prieto'
 }
 
-MODULE_BUILDER = True
+MODULE_BUILDER = False
 MAX_USERS='ZV'
 GENERIC_RELATION_SCHEDULER = True
 
