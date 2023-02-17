@@ -88,6 +88,7 @@ INSTALLED_APPS = (
     'django.contrib.sessions', 
     'django.contrib.staticfiles', 
     'django_mobile', 
+    'django_safe_settings',
     'oauth2_provider',
 
     #CRM 
@@ -303,3 +304,11 @@ MIGRATION_MODULES = {}
 for app in INSTALLED_APPS:
     app_name = app.split('.')[-1:][0]
     MIGRATION_MODULES[app_name] = 'ext.migrations.' + app_name
+
+#python manage.py django_safe_settings_encrypt PASSWORD
+#Si la contraseña tiene $ se debe poner un \ antes del $ al generar la contraseña
+#Ejemplo: 
+#Password: Ejmplo$12$%
+#python manage.py django_safe_settings_encrypt Ejmplo\$12\$%
+from django_safe_settings.patch import patch_all
+patch_all()
