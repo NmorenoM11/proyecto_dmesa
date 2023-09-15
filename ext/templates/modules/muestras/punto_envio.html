@@ -1,0 +1,18 @@
+{% load i18n %}
+{% load static %}
+{% load humanize %}
+{% load base_filters %}
+{% load muestras_filters %}
+
+<div class="form-group {{ field.col_dv }}">
+    <label for="{{ field.name }}">{{ field.label }} {{ base_obj.punto_envio_id|default_if_none:'' }}</label>
+    <ui-select ng-init="formData.punto_envio_id = '{{ base_obj.punto_envio_id|default_if_none:'' }}'" ng-model="formData.punto_envio_id" name="punto_envio_id">
+        <ui-select-match allow-clear="true" placeholder="">
+            {$ $select.selected[1] $}
+        </ui-select-match>
+        <ui-select-choices repeat="item[0] as item in (itemsErp | filter: $select.search)">
+            {$ item[1] $}
+        </ui-select-choices>
+    </ui-select>
+    <input type="hidden" name="punto_envio_id" id="id_punto_envio_id" value="{$ formData.punto_envio_id $}">
+</div>

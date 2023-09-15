@@ -1,0 +1,73 @@
+{% load base_filters %}
+{% load i18n %}
+
+
+<div class="form-group {{ field_desc.col_dv }} panel panel-opalo">
+	<div class="col-md-12 col-sm-12 col-xs-12 text-left" >
+	<br>
+		<label>Ítems Muestra</label>
+		<br></br>
+	</div>
+	<div id="dotacion" class="collapse in">
+		<div class="panel-heading">
+			
+		</div>
+		<div class="panel-body">
+			<div class="panel panel-primary" >
+				<div class="panel-heading">
+					<div class="row">
+						<div class="col-md-1 col-sm-1 col-xs-12 text-left">
+							<label>#</label>
+						</div>
+						<div class="col-md-1 col-sm-6 col-xs-12 text-left">
+							<label>¿ENVIAR?</label>
+						</div>
+						<div class="col-md-2 col-sm-6 col-xs-12 text-left">
+							<label>ID ITEM</label>
+						</div>
+						<div class="col-md-2 col-sm-6 col-xs-12 text-left">
+							<label>REFERENCIA</label>
+						</div>
+						<div class="col-md-2 col-sm-6 col-xs-12 text-left">
+							<label>UNIDAD DE MEDIDA</label>
+						</div>
+						<div class="col-md-1 col-sm-6 col-xs-12 text-left">
+							<label>CANTIDAD</label>
+						</div>
+						<div class="col-md-2 col-sm-6 col-xs-12 text-left">
+							<label>OBSERVACIONES</label>
+						</div>
+						
+					</div>
+				</div>
+				<div class="panel-body" ng-if="!vacio_mvtos">
+					<div class="row bg-opalo row-item padding-xs" ng-repeat="item in items_add track by $index">
+						<div class="row">
+							<div class="col-md-1 col-sm-1 col-xs-12 text-left">
+								<strong>{$ $index + 1 $}</strong>
+							</div>
+							<div class="col-md-1 col-sm-6 col-xs-12 text-left">
+								<input ng-disabled="true" type="checkbox" class="form-control form-control-sm text-right" ng-model="item.enviar"/>
+							</div>
+							<div class="col-md-2 col-sm-6 col-xs-12 text-left">
+								<spam>{$ item.id_item $}</spam>
+							</div>
+							<div class="col-md-2 col-sm-6 col-xs-12 text-left">
+								<spam>{$ item.ref $}</spam>
+							</div>
+							<div class="col-md-2 col-sm-6 col-xs-12 text-left">
+								<spam>{$ item.id_um_inventario $}</spam>
+							</div>
+							<div class="col-md-1 col-sm-6 col-xs-12 text-left">
+								<spam>{$ item.cantidad $}</spam>
+							</div>
+							<div class="col-md-2 col-sm-6 col-xs-12 text-left">
+								<spam>{$ item.observaciones $}</spam>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
