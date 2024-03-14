@@ -1,56 +1,62 @@
 from collections import OrderedDict
-
-HOST = 'db'
-PORT = 1433
-INTERNAL_PORT = '8000'
-SITE_URL = 'https://127.0.0.1:8000'
-
-WSCONFIG = {}
-
+ 
 DBCONFIG = {}
-
-COMPANY_LIST = OrderedDict([
-    ('1', 'Proyecto Base')
-])
-
+ 
 DBCONFIG['default'] = {
-   'ENGINE': 'sqlserver_pymssql',
-   'NAME': 'crm_base',
-   'USER': 'sa',
-   'PASSWORD': 'Sa123Admin',
-   'HOST': HOST,
-   'OPTIONS': {
-       'port': PORT,
-   },
+    'ENGINE': 'django.db.backends.postgresql_psycopg2',
+    'NAME': '',
+    'USER': '',
+    'PASSWORD': '',
+    'HOST': '',
 }
-
+ 
 DBCONFIG['erp'] = {
-   'ENGINE': 'sqlserver_pymssql',
-   'NAME': 'UnoEE_Panorama',
-   'USER': 'sa',
-   'PASSWORD': 'Sa123Admin',
-   'HOST': 'opalo.com.co',
-   'OPTIONS': {
-       'port': 2548,
-   },
+    'ENGINE': 'sqlserver_pymssql',
+    'NAME': '',
+    'USER': '',
+    'PASSWORD': '',
+    'HOST': '',
 }
-
+ 
+DBCONFIG['erp'] = {
+    'ENGINE': 'sqlserver_pymssql',
+    'QUERY_SERVICE': {
+    "enabled": True,
+    "host": "",
+    "connection_name": ""
+    },
+}
+ 
+ 
+WSCONFIG = {
+    'conexion_name': 'UnoEE_ini',
+    'username': '',
+    'password': '',
+    'hostname': '',
+}
+ 
+COMPANY_LIST = OrderedDict([
+('1', 'NOMBRE COMPANIA'),
+])
+ 
 MAPS_KEY = 'AIzaSyChBzYvvhFMn--AGpc4JV_sCgma5hW-XwI'
-
+ 
 FLAG_NEW_STORE_PROCEDURE_DEALS = True
-
+ 
 MAIL_CONF = {
-    'smtp_server': 'smtp.gmail.com',
-    'smtp_username': 'pruebas@opalo.com.co',
-    'smtp_port': 587,
-    'smtp_security': 'TLS',
-    'global_mailconf': True,
-    'pass': 'DeV.2020',
-    'as_sender': 'Luis Prieto'
+'smtp_server': '',
+'smtp_username': '',
+'smtp_port': '',
+'smtp_security': '',
+'global_mailconf': '',
+'pass': '',
+'as_sender': ''
 }
-
+ 
 MODULE_BUILDER = False
-MAX_USERS='ZV'
 GENERIC_RELATION_SCHEDULER = True
-
+ 
 MAILCHIMP_CONF = {}
+INTERNAL_PORT = 8000
+SITE_URL = ""
+SUPERVISOR_NAME = "real"
