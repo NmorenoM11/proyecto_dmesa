@@ -312,3 +312,19 @@ for app in INSTALLED_APPS:
 #python manage.py django_safe_settings_encrypt Ejmplo\$12\$%
 from django_safe_settings.patch import patch_all
 patch_all()
+
+# ACTIVACION DE LOGGER
+# - Para activar el logger se debe  modificar el archivo settings.py y 
+# cambiar el valor de la variable ACTIVE_LOGGER a True o crear la 
+# variable de entorno ACTIVE_LOGGER
+
+ACTIVE_LOGGER = os.environ.get('ACTIVE_LOGGER', False)
+try:
+    if ACTIVE_LOGGER:
+        LOGGER_APP = ('core.core_modules.logger',)
+        INSTALLED_APPS = INSTALLED_APPS + LOGGER_APP
+        from core.core_modules.logger.logger_conf import *
+except:
+    print("WARNING: No se pudo cargar el logger")
+    pass
+
