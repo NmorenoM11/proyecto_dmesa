@@ -259,6 +259,8 @@ DEFAULT_SCHEDULER_EVENT = 'meeting'
 # SECURITY_POLICY = 'denied'
 SECURITY_POLICY = 'access'
 
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
 SITE_ROOT = os.path.dirname(os.path.realpath(__file__))
 STATIC_ROOT = os.path.join(SITE_ROOT, '../static')
 
